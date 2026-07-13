@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script>
+  document.documentElement.classList.add('js');
+  try { var t = localStorage.getItem('lather-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<title>Lather — a proper barbershop on 8th &amp; Vine</title>
+<meta name="description" content="Lather is a four-chair barbershop cutting skin fades, hot-towel shaves and beard work. Walk-ins welcome, regulars expected. No app, no upsell, no rush." />
+<meta name="theme-color" content="#131010" />
+<meta name="color-scheme" content="dark light" />
+<meta property="og:title" content="Lather — a proper barbershop on 8th &amp; Vine" />
+<meta property="og:description" content="Skin fades, hot-towel shaves and beard work. Walk-ins welcome, regulars expected. A good cut outlasts a bad week." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+<div class="tile" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <a class="brand" href="./" aria-label="Lather home">
+    <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true" focusable="false">
+      <rect x="6" y="3" width="16" height="22" rx="8" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M8 8 L20 5 M8 13 L20 10 M8 18 L20 15 M8 23 L20 20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".7"/>
+    </svg>
+    <span class="brand-word">Lather</span>
+  </a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="#cuts">The cuts</a>
+    <a href="#book">Book a chair</a>
+    <a href="#barbers">The barbers</a>
+    <a href="#shop">The shop</a>
+    <a href="./guide/">Guide</a>
+    <a class="nav-cta" href="#book">Book</a>
+    <button id="themeBtn" class="theme-btn" type="button" aria-pressed="true" aria-label="Switch to light mode" title="Toggle light / dark">
+      <svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><g stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></g></svg>
+      <svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>
+    </button>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- ============ hero — the barber pole ============ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow mono">[ Est. 2016 · four chairs · walk-ins welcome ]</p>
+        <h1 id="hero-title" class="hero-title">
+          <span class="line"><span>Sit down.</span></span>
+          <span class="line"><span>Get <em>sharp</em>.</span></span>
+          <span class="line"><span>Walk out new.</span></span>
+        </h1>
+        <p class="hero-sub">A proper barbershop on the corner of 8th &amp; Vine. Skin fades, hot-towel
+          shaves and beard work — cut by hand, timed by feel. No app, no upsell, no rush. A good cut
+          outlasts a bad week.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#book">Book a chair</a>
+          <a class="btn btn-ghost" href="#cuts">See the cuts →</a>
+        </div>
+        <dl class="hero-facts">
+          <div><dt class="mono">Cuts a week</dt><dd><span class="c-num" data-to="180">0</span></dd></div>
+          <div><dt class="mono">On the corner</dt><dd><span class="c-num" data-to="10">0</span> yrs</dd></div>
+          <div><dt class="mono">Regulars</dt><dd><span class="c-num" data-to="900">0</span>+</dd></div>
+        </dl>
+      </div>
+
+      <figure class="pole-fig" aria-labelledby="pole-cap">
+        <div class="pole-mount pole-mount--top" aria-hidden="true"></div>
+        <div class="pole-glass" aria-hidden="true">
+          <div class="pole-stripes"></div>
+          <div class="pole-shine"></div>
+        </div>
+        <div class="pole-mount pole-mount--bottom" aria-hidden="true"></div>
+        <figcaption id="pole-cap" class="pole-cap mono">
+          <span>THE POLE — lit since '16</span>
+          <span>open when it turns</span>
+        </figcaption>
+      </figure>
+    </div>
+    <p class="hero-scroll mono" aria-hidden="true">scroll — take a seat</p>
+  </section>
+
+  <!-- ============ the cuts — services ============ -->
+  <section id="cuts" class="cuts">
+    <span class="wm" aria-hidden="true">LATHER</span>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker mono reveal">[ The cuts ]</p>
+        <h2 class="reveal">What the chair does.</h2>
+        <p class="lede reveal">Seven things, priced honest, timed properly. Every cut ends with a hot
+          towel and a mirror check — and if it isn't right, you sit back down. No charge for a tidy-up
+          inside a fortnight.</p>
+      </div>
+
+      <ol class="cut-list" id="cutList">
+        <li class="cut reveal">
+          <span class="cut-no mono">01</span>
+          <div class="cut-main">
+            <h3>The Skin Fade</h3>
+            <p class="cut-note">Tight to the skin at the neck, blended up to nothing. The cut everyone
+              asks for and few shops get clean.</p>
+          </div>
+          <div class="cut-meta mono">
+            <span class="cut-price">£26</span>
+            <span class="cut-dur">40 min</span>
+          </div>
+        </li>
+        <li class="cut reveal">
+          <span class="cut-no mono">02</span>
+          <div class="cut-main">
+            <h3>The Scissor Cut</h3>
+            <p class="cut-note">All scissor, no clipper. For hair with a bit of length and opinions
+              of its own. Dried and dressed the way you'll actually wear it.</p>
+          </div>
+          <div class="cut-meta mono">
+            <span class="cut-price">£24</span>
+            <span class="cut-dur">45 min</span>
+          </div>
+        </li>
+        <li class="cut reveal cut--feature">
+          <span class="cut-no mono">03</span>
+          <div class="cut-main">
+            <h3>Hot-Towel Shave</h3>
+            <p class="cut-note">Steam, oil, a proper lather and a straight razor. Ten quiet minutes and
+              the closest shave you'll get outside of your own hand.</p>
+          </div>
+          <div class="cut-meta mono">
+            <span class="cut-price">£30</span>
+            <span class="cut-dur">35 min</span>
+          </div>
+        </li>
+        <li class="cut reveal">
+          <span class="cut-no mono">04</span>
+          <div class="cut-main">
+            <h3>Beard Sculpt</h3>
+            <p class="cut-note">Shape it, line it, oil it, done. We map the jaw first, then cut — a
+              beard should look like it grew that way, not like it was drawn on.</p>
+          </div>
+          <div class="cut-meta mono">
+            <span class="cut-price">£18</span>
+            <span class="cut-dur">25 min</span>
+          </div>
+        </li>
+        <li class="cut reveal cut--full">
+          <span class="cut-no mono">05</span>
+          <div class="cut-main">
+            <h3>The Full Service</h3>
+            <p class="cut-note">Cut, hot-towel shave, beard, the works — plus a drink and no clock in
+              your eyeline. Book it on a slow afternoon and leave a new man.</p>
+          </div>
+          <div class="cut-meta mono">
+            <span class="cut-price">£48</span>
+            <span class="cut-dur">70 min</span>
+          </div>
+        </li>
+        <li class="cut reveal">
+          <span class="cut-no mono">06</span>
+          <div class="cut-main">
+            <h3>The Buzz</h3>
+            <p class="cut-note">In, off, out. One guard, even all over, no mirror-talk. The cut for
+              men who know exactly what they want and it's less hair.</p>
+          </div>
+          <div class="cut-meta mono">
+            <span class="cut-price">£15</span>
+            <span class="cut-dur">20 min</span>
+          </div>
+        </li>
+        <li class="cut reveal">
+          <span class="cut-no mono">07</span>
+          <div class="cut-main">
+            <h3>Kids' Chair <span class="cut-tag mono">under 12</span></h3>
+            <p class="cut-note">First chair, first cape, first proper cut. We take our time, they get
+              a lolly, and nobody cries — usually.</p>
+          </div>
+          <div class="cut-meta mono">
+            <span class="cut-price">£14</span>
+            <span class="cut-dur">30 min</span>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="pole-rule" aria-hidden="true"></div>
+
+  <!-- ============ book a chair — the scheduler ============ -->
+  <section id="book" class="book">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker mono reveal">[ Book a chair ]</p>
+        <h2 class="reveal">Grab a seat for Thursday.</h2>
+        <p class="lede reveal">Pick your service, then tap a free slot on the sheet. Greyed-out chairs
+          are already spoken for. This is a demo board — it holds your pick on screen but sends
+          nothing; a real one would talk to the shop's calendar.</p>
+      </div>
+
+      <div class="booker reveal">
+        <div class="booker-controls">
+          <p class="controls-label mono">Choose your service</p>
+          <div class="chips" id="svcChips" role="group" aria-label="Choose a service">
+            <button class="chip" type="button" data-svc="the Skin Fade" aria-pressed="true">Skin Fade</button>
+            <button class="chip" type="button" data-svc="a Scissor Cut" aria-pressed="false">Scissor Cut</button>
+            <button class="chip" type="button" data-svc="a Hot-Towel Shave" aria-pressed="false">Hot-Towel Shave</button>
+            <button class="chip" type="button" data-svc="a Beard Sculpt" aria-pressed="false">Beard Sculpt</button>
+            <button class="chip" type="button" data-svc="the Full Service" aria-pressed="false">Full Service</button>
+          </div>
+        </div>
+
+        <div class="grid-scroll">
+          <div class="chair-grid" id="chairGrid" aria-label="Thursday chair availability by barber and time">
+            <noscript>
+              <p class="grid-fallback mono">The live booking board needs JavaScript. To book: walk in
+                Tue–Sat, or call the shop on 020&nbsp;7946&nbsp;0182.</p>
+            </noscript>
+          </div>
+        </div>
+
+        <div class="booker-foot">
+          <p class="book-summary" id="bookSummary" aria-live="polite">Pick a free chair to hold it.</p>
+          <button class="btn btn-primary" id="reserveBtn" type="button" disabled>Hold this chair</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ the barbers ============ -->
+  <section id="barbers" class="barbers">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker mono reveal">[ The barbers ]</p>
+        <h2 class="reveal">Four pairs of hands.</h2>
+        <p class="lede reveal">No juniors, no chair-renters passing through. Everyone here has served
+          their time and kept their station for years. Ask for a name or take the first free chair —
+          they're all good, that's the whole point.</p>
+      </div>
+
+      <div class="barber-grid">
+        <article class="barber reveal">
+          <div class="barber-avatar" aria-hidden="true">
+            <svg viewBox="0 0 120 120" focusable="false">
+              <rect width="120" height="120" rx="16" class="av-bg"/>
+              <path d="M20 118 Q20 84 60 84 Q100 84 100 118 Z" class="av-body"/>
+              <circle cx="60" cy="54" r="26" class="av-skin"/>
+              <path d="M34 50 Q34 26 60 26 Q86 26 86 50 Q86 40 60 40 Q34 40 34 50 Z" class="av-hair"/>
+              <path d="M40 60 Q40 84 60 88 Q80 84 80 60 Q72 72 60 72 Q48 72 40 60 Z" class="av-beard"/>
+              <path d="M50 54 h7 M63 54 h7" class="av-line"/>
+            </svg>
+          </div>
+          <div class="barber-info">
+            <h3>Marcus Vane</h3>
+            <p class="barber-spec mono">skin fades &amp; tapers</p>
+            <p class="barber-bio">Clipper surgeon. Can blend a fade so clean you can't find the line
+              with a torch. Terse until he likes you, then you can't shut him up.</p>
+            <p class="barber-years"><span class="c-num" data-to="14">0</span> <span class="mono">yrs on the chair</span></p>
+          </div>
+        </article>
+
+        <article class="barber reveal">
+          <div class="barber-avatar" aria-hidden="true">
+            <svg viewBox="0 0 120 120" focusable="false">
+              <rect width="120" height="120" rx="16" class="av-bg"/>
+              <path d="M20 118 Q20 84 60 84 Q100 84 100 118 Z" class="av-body"/>
+              <circle cx="60" cy="56" r="25" class="av-skin"/>
+              <path d="M33 58 Q30 24 60 24 Q90 24 87 58 Q92 40 84 34 Q80 52 74 50 Q70 30 60 30 Q46 30 44 52 Q38 34 33 58 Z" class="av-hair"/>
+              <path d="M48 56 h8 M64 56 h8" class="av-line"/>
+              <path d="M52 68 Q60 74 68 68" class="av-line"/>
+            </svg>
+          </div>
+          <div class="barber-info">
+            <h3>Rosa Vidal</h3>
+            <p class="barber-spec mono">scissor work &amp; texture</p>
+            <p class="barber-bio">Won't touch a clipper if she can help it. Long on top, movement,
+              the cuts that grow out well. Books up a fortnight ahead — worth the wait.</p>
+            <p class="barber-years"><span class="c-num" data-to="9">0</span> <span class="mono">yrs on the chair</span></p>
+          </div>
+        </article>
+
+        <article class="barber reveal">
+          <div class="barber-avatar" aria-hidden="true">
+            <svg viewBox="0 0 120 120" focusable="false">
+              <rect width="120" height="120" rx="16" class="av-bg"/>
+              <path d="M20 118 Q20 84 60 84 Q100 84 100 118 Z" class="av-body"/>
+              <circle cx="60" cy="54" r="26" class="av-skin"/>
+              <path d="M36 44 Q44 30 60 30 Q76 30 84 44 Q78 38 60 38 Q42 38 36 44 Z" class="av-hair"/>
+              <path d="M36 58 Q36 92 60 96 Q84 92 84 58 Q84 78 60 80 Q36 78 36 58 Z" class="av-beard"/>
+              <path d="M49 52 h8 M63 52 h8" class="av-line"/>
+            </svg>
+          </div>
+          <div class="barber-info">
+            <h3>Theo Okafor</h3>
+            <p class="barber-spec mono">hot-towel shaves</p>
+            <p class="barber-bio">The old hand. Learned the straight razor from his father and shaves
+              like it's a religion. If you've never had a proper barber shave, book Theo.</p>
+            <p class="barber-years"><span class="c-num" data-to="21">0</span> <span class="mono">yrs on the chair</span></p>
+          </div>
+        </article>
+
+        <article class="barber reveal">
+          <div class="barber-avatar" aria-hidden="true">
+            <svg viewBox="0 0 120 120" focusable="false">
+              <rect width="120" height="120" rx="16" class="av-bg"/>
+              <path d="M20 118 Q20 84 60 84 Q100 84 100 118 Z" class="av-body"/>
+              <circle cx="60" cy="54" r="26" class="av-skin"/>
+              <path d="M35 52 Q35 24 60 24 Q85 24 85 52 Q85 42 78 40 L78 30 Q60 26 42 30 L42 40 Q35 42 35 52 Z" class="av-hair"/>
+              <path d="M42 62 Q42 82 60 84 Q78 82 78 62 Q70 70 60 70 Q50 70 42 62 Z" class="av-beard"/>
+              <path d="M50 54 h7 M63 54 h7" class="av-line"/>
+            </svg>
+          </div>
+          <div class="barber-info">
+            <h3>Dee Laurent</h3>
+            <p class="barber-spec mono">beards &amp; line-ups</p>
+            <p class="barber-bio">Steady hand and a straightedge for a razor. Line-ups you could set a
+              ruler by, beards mapped to your actual jaw. The details man.</p>
+            <p class="barber-years"><span class="c-num" data-to="6">0</span> <span class="mono">yrs on the chair</span></p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ the shop — story + hours ============ -->
+  <section id="shop" class="shop">
+    <div class="wrap shop-grid">
+      <div class="shop-copy">
+        <p class="kicker mono reveal">[ The shop ]</p>
+        <h2 class="reveal">A corner, four chairs, one rule.</h2>
+        <p class="reveal">We took over the old cobbler's on 8th &amp; Vine in 2016 — kept the tile
+          floor, the pressed-tin ceiling and the smell of the place, added four chairs and a decent
+          radio. It was meant to be a two-man shop. Word got round.</p>
+        <p class="reveal">The one rule: you leave looking better than you came in, or you don't pay.
+          That's it. No membership, no loyalty app, no forty-quid "signature experience." A cut is a
+          cut. We do it well and we charge what it's worth.</p>
+        <p class="reveal">Walk in and wait with a coffee, or book a chair and skip the queue. Either
+          way you'll get the same cut and the same conversation — as much or as little as you like.</p>
+        <p class="shop-sign">— The chairs at Lather, since 2016</p>
+      </div>
+      <aside class="hours-card reveal" aria-label="Opening hours">
+        <p class="hours-title mono">Opening hours</p>
+        <div class="hours-row"><span>Mon</span><span class="mono hours-shut">Closed</span></div>
+        <div class="hours-row"><span>Tue</span><span class="mono">9:00 – 18:00</span></div>
+        <div class="hours-row"><span>Wed</span><span class="mono">9:00 – 18:00</span></div>
+        <div class="hours-row"><span>Thu</span><span class="mono">9:00 – 18:00</span></div>
+        <div class="hours-row"><span>Fri</span><span class="mono">9:00 – 19:00</span></div>
+        <div class="hours-row"><span>Sat</span><span class="mono">8:30 – 17:00</span></div>
+        <div class="hours-row"><span>Sun</span><span class="mono hours-walk">10:00 – 14:00 · walk-ins</span></div>
+        <p class="hours-note mono">8th &amp; Vine · 020 7946 0182</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ products ============ -->
+  <section id="products" class="products">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker mono reveal">[ The shelf ]</p>
+        <h2 class="reveal">Take the shop home.</h2>
+        <p class="lede reveal">The same tins and bottles we use on you, sat on the counter by the till.
+          Nothing you don't need, no ten-step routine — just the good stuff, made small-batch and
+          honestly labelled.</p>
+      </div>
+
+      <div class="product-grid">
+        <article class="product reveal">
+          <div class="product-art"><svg viewBox="0 0 80 110" aria-hidden="true" focusable="false">
+            <ellipse cx="40" cy="72" rx="26" ry="9" class="pr-cap"/>
+            <rect x="14" y="44" width="52" height="30" rx="3" class="pr-body"/>
+            <ellipse cx="40" cy="44" rx="26" ry="9" class="pr-lid"/>
+            <ellipse cx="40" cy="44" rx="16" ry="5" class="pr-detail"/>
+          </svg></div>
+          <div class="product-info">
+            <div class="product-top"><h3>Firm-Hold Pomade</h3><span class="product-price mono">£14</span></div>
+            <p class="product-note">Matte finish, all-day hold, washes out with water. No wet-look, no crunch.</p>
+          </div>
+        </article>
+
+        <article class="product reveal">
+          <div class="product-art"><svg viewBox="0 0 80 110" aria-hidden="true" focusable="false">
+            <rect x="35" y="14" width="10" height="14" rx="2" class="pr-cap"/>
+            <rect x="30" y="26" width="20" height="8" rx="2" class="pr-lid"/>
+            <path d="M28 34 h24 l4 30 a12 12 0 0 1 -12 34 h-8 a12 12 0 0 1 -12 -34 Z" class="pr-body"/>
+            <path d="M32 64 h16 l1.5 18 a8 8 0 0 1 -8 10 h-3 a8 8 0 0 1 -8 -10 Z" class="pr-detail"/>
+          </svg></div>
+          <div class="product-info">
+            <div class="product-top"><h3>Beard Oil №3</h3><span class="product-price mono">£16</span></div>
+            <p class="product-note">Cedar, black pepper and a little smoke. A few drops, work it in, done.</p>
+          </div>
+        </article>
+
+        <article class="product reveal">
+          <div class="product-art"><svg viewBox="0 0 80 110" aria-hidden="true" focusable="false">
+            <rect x="34" y="12" width="12" height="10" rx="2" class="pr-cap"/>
+            <rect x="30" y="20" width="20" height="6" class="pr-lid"/>
+            <path d="M28 26 h24 v58 a6 6 0 0 1 -6 6 h-12 a6 6 0 0 1 -6 -6 Z" class="pr-body"/>
+            <rect x="33" y="40" width="14" height="30" rx="2" class="pr-detail"/>
+            <path d="M46 16 h12 v6 h-12" class="pr-cap"/>
+          </svg></div>
+          <div class="product-info">
+            <div class="product-top"><h3>Sea-Salt Spray</h3><span class="product-price mono">£12</span></div>
+            <p class="product-note">Grit and lift for limp hair. Spray on damp, scrunch, leave it be.</p>
+          </div>
+        </article>
+
+        <article class="product reveal">
+          <div class="product-art"><svg viewBox="0 0 80 110" aria-hidden="true" focusable="false">
+            <path d="M30 22 h20 v6 h-20 Z" class="pr-cap"/>
+            <path d="M27 28 h26 l-3 62 a4 4 0 0 1 -4 4 h-12 a4 4 0 0 1 -4 -4 Z" class="pr-body"/>
+            <path d="M40 28 v66" class="pr-seam"/>
+            <rect x="33" y="44" width="14" height="22" rx="2" class="pr-detail"/>
+          </svg></div>
+          <div class="product-info">
+            <div class="product-top"><h3>Aftershave Balm</h3><span class="product-price mono">£13</span></div>
+            <p class="product-note">Cools the burn, kills the sting, no alcohol reek. Splash of witch hazel and calm.</p>
+          </div>
+        </article>
+
+        <article class="product reveal">
+          <div class="product-art"><svg viewBox="0 0 80 110" aria-hidden="true" focusable="false">
+            <ellipse cx="40" cy="66" rx="28" ry="11" class="pr-body"/>
+            <ellipse cx="40" cy="58" rx="28" ry="11" class="pr-lid"/>
+            <ellipse cx="40" cy="58" rx="18" ry="7" class="pr-detail"/>
+            <path d="M12 58 v8 a28 11 0 0 0 56 0 v-8" fill="none" class="pr-seam"/>
+          </svg></div>
+          <div class="product-info">
+            <div class="product-top"><h3>Shave Soap Puck</h3><span class="product-price mono">£11</span></div>
+            <p class="product-note">Whips to a proper lather in seconds. Load a brush, build a shave.</p>
+          </div>
+        </article>
+
+        <article class="product reveal">
+          <div class="product-art"><svg viewBox="0 0 80 110" aria-hidden="true" focusable="false">
+            <ellipse cx="40" cy="40" rx="20" ry="7" class="pr-lid"/>
+            <path d="M20 40 v40 a20 7 0 0 0 40 0 v-40" class="pr-body"/>
+            <ellipse cx="40" cy="40" rx="20" ry="7" class="pr-cap"/>
+            <ellipse cx="40" cy="40" rx="12" ry="4" class="pr-detail"/>
+          </svg></div>
+          <div class="product-info">
+            <div class="product-top"><h3>Clay Paste</h3><span class="product-price mono">£15</span></div>
+            <p class="product-note">Reworkable hold, zero shine. Rub between palms, push through dry hair.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap foot-top">
+    <span class="foot-brand">Lather</span>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="#cuts">The cuts</a><a href="#book">Book a chair</a><a href="#barbers">The barbers</a><a href="#shop">The shop</a><a href="#products">The shelf</a><a href="./guide/">Guide</a>
+    </nav>
+  </div>
+  <div class="wrap foot-bottom mono">
+    <span>© 2026 Lather — a design-showcase concept, not a real barbershop. The shop, the barbers, the prices and the booking board are fiction.</span>
+    <span>Designed &amp; built by Parable · <a href="./guide/">How this was built →</a></span>
+  </div>
+</footer>
+
+<script src="./main.js" defer></script>
+</body>
+</html>

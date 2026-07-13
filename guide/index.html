@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script>
+  document.documentElement.classList.add('js');
+  try { var t = localStorage.getItem('lather-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<title>How Lather was built — Parable build guide</title>
+<meta name="description" content="A build guide for Lather: the idea, the stack, the CSS barber-pole, the keyboard booking board, the details that matter, and how to ship it on GitHub Pages." />
+<meta name="robots" content="index,follow" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  .doc { width: min(100% - 2.4rem, 820px); margin: 2rem auto 5rem; position: relative; z-index: 1; }
+  .doc-back { display: inline-flex; align-items: center; gap: .4rem; color: var(--dim); text-decoration: none; font-size: .86rem; margin-bottom: 1.6rem; }
+  .doc-back:hover { color: var(--ink); }
+  .doc h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); font-weight: 700; margin: .4rem 0 .3rem; }
+  .doc .lede { margin-bottom: 2.4rem; }
+  .doc h2 { font-size: clamp(1.4rem, 3.4vw, 2rem); font-weight: 600; margin: 2.6rem 0 .6rem; }
+  .doc p { color: var(--dim); margin: .7rem 0; }
+  .doc p strong { color: var(--ink); font-weight: 600; }
+  .doc ul { color: var(--dim); padding-left: 1.1rem; margin: .7rem 0; }
+  .doc li { margin: .35rem 0; }
+  .doc em { color: var(--accent); }
+  pre { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.1rem; overflow-x: auto; margin: 1rem 0; }
+  code { font-family: var(--font-m); font-size: .82rem; }
+  pre code { color: var(--ink); line-height: 1.6; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.2rem 0; }
+  .tag-row span { font-family: var(--font-m); font-size: .72rem; padding: .3rem .6rem; border: 1px solid var(--line); border-radius: 999px; color: var(--dim); }
+  .callout { border-left: 3px solid var(--accent); background: color-mix(in oklab, var(--accent) 6%, transparent); padding: .9rem 1.1rem; border-radius: 0 10px 10px 0; margin: 1.4rem 0; }
+  .callout p { margin: 0; color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="tile" aria-hidden="true"></div>
+<main class="doc">
+  <a class="doc-back" href="../">← Back to Lather</a>
+  <p class="eyebrow mono">[ Parable build guide ]</p>
+  <h1>How Lather was built</h1>
+  <p class="lede">A four-chair barbershop, rendered without a photograph. The signature is a
+    <strong>pure-CSS barber-pole</strong> whose diagonal stripes turn up the glass, paired with a
+    <strong>keyboard-accessible booking board</strong> — both hand-built, no libraries, no images.</p>
+
+  <div class="tag-row">
+    <span>static · no build step</span><span>zero dependencies</span><span>Oswald / Inter / Space Mono</span><span>light + dark</span><span>reduced-motion aware</span>
+  </div>
+
+  <h2>The idea</h2>
+  <p>A barbershop sells two things a landing page usually fakes: the <em>pole</em> out front and the
+    chair you sit in. So both are real here. The pole actually turns — a rotating-helix illusion done
+    in CSS — and the booking board is a working widget you can drive with a keyboard, not a screenshot
+    of one. Everything else stays out of their way: condensed signage type, tile-and-brass colour, a
+    voice that's sharp and old-school.</p>
+
+  <h2>The stack</h2>
+  <p>Deliberately plain. One <code>index.html</code>, one <code>styles.css</code>, one
+    <code>main.js</code>. No framework, no bundler, no CDN, no image files — the pole is a gradient,
+    the barbers and bottles are inline SVG. Type is <strong>Oswald</strong> (condensed, the classic
+    barbershop signage face), <strong>Inter</strong> for body, and <strong>Space&nbsp;Mono</strong>
+    for everything a shop measures in — prices, durations, opening hours, slot times.</p>
+
+  <h2>Signature technique — the barber-pole</h2>
+  <p>A barber-pole is a cylinder wrapped in a diagonal helix. Spin it and the stripes appear to travel
+    straight up, forever. We fake the whole thing with one <code>repeating-linear-gradient</code> and
+    a moving <code>background-position</code> — no canvas, no JS:</p>
+  <pre><code>.pole-stripes {
+  background: repeating-linear-gradient(120deg,
+    var(--brass) 0 18px, var(--cream) 18px 36px,
+    var(--teal)  36px 54px, var(--cream) 54px 72px);   /* period = 72px */
+  animation: pole-turn 3.4s linear infinite;
+}
+@keyframes pole-turn {
+  from { background-position: 0 0; }
+  to   { background-position: 0 -144px; }   /* two periods = seamless loop */
+}</code></pre>
+  <p>The trick is the <em>144px</em>. For a 120° repeating gradient with a 72px stripe period, moving
+    the background straight up by exactly two periods lands the pattern back on itself — so the loop is
+    invisible and the stripes seem to climb without end. A static <code>soft-light</code> gradient over
+    the top fakes the glass tube's curvature and a swept highlight; chrome end-caps top and tail it.</p>
+  <p>The same gradient, tilted and set moving sideways, becomes a thin divider rule between sections —
+    the pole as a recurring motif. Under <code>prefers-reduced-motion</code> both animations simply
+    stop and the stripes hold still.</p>
+
+  <h2>Signature technique — the booking board</h2>
+  <p>Columns are barbers, rows are 30-minute slots. The grid is built in JS from a barbers array, a
+    times array and a <code>Set</code> of pre-booked chairs — every cell is a real
+    <code>&lt;button&gt;</code>, so the whole board is tabbable and each slot carries a full
+    <code>aria-label</code> ("Book Marcus at 14:30 Thursday"). Selecting one clears the last, flips
+    <code>aria-pressed</code>, and rewrites a live summary line that reads like a real booking:
+    <em>Marcus · Thu 14:30 — the Full Service</em>. Booked chairs are <code>disabled</code> and
+    hatched; pick a service chip to change the tail of the summary.</p>
+
+  <h2>Details that matter</h2>
+  <ul>
+    <li><strong>The pole is free.</strong> It's one animated gradient — no JavaScript touches it, so it
+      turns even if <code>main.js</code> never loads.</li>
+    <li><strong>Everything is keyboard-first.</strong> Chips, slots, the theme toggle and the reserve
+      button are all real buttons with <code>:focus-visible</code> rings and pressed states announced
+      to screen readers.</li>
+    <li><strong>No JS? Still bookable.</strong> The board's container holds a <code>&lt;noscript&gt;</code>
+      fallback with the shop's hours and phone number, so nobody hits a dead widget.</li>
+    <li><strong>Reduced motion is honoured.</strong> The pole and the rule freeze, hero lines and
+      scroll reveals resolve instantly, and counters snap to their final value.</li>
+    <li><strong>Content is never hidden without JS.</strong> The hero rise and reveals are gated behind
+      an <code>.js</code> class set synchronously in <code>&lt;head&gt;</code> — kill JavaScript and the
+      page is fully legible.</li>
+  </ul>
+
+  <div class="callout"><p>The booking board is a demo — it holds your pick on screen and confirms
+    in-place, but sends nothing. Wire it to a real calendar (a scheduling API, a serverless function,
+    an SMS provider) before taking actual bookings.</p></div>
+
+  <h2>Ship it on GitHub Pages</h2>
+  <p>Nothing to build. Push the folder and point Pages at the root.</p>
+  <pre><code>gh repo create bswxyz/lather --public --source . --push
+gh api --method POST /repos/bswxyz/lather/pages -f 'source[branch]=main' -f 'source[path]=/'</code></pre>
+  <p>Relative paths and a <code>.nojekyll</code> file mean it serves from the project subpath without a
+    single config change. That's the whole point of the static build.</p>
+
+  <a class="doc-back" href="../" style="margin-top:2.6rem">← Back to Lather</a>
+</main>
+</body>
+</html>
