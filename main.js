@@ -100,7 +100,6 @@
     BARBERS.forEach((b) => {
       const head = document.createElement('div');
       head.className = 'gcol-head';
-      head.setAttribute('role', 'columnheader');
       head.innerHTML = '<span class="gh-name">' + b.name + '</span>' +
                        '<span class="gh-spec mono">' + b.spec + '</span>';
       frag.appendChild(head);
