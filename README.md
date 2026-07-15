@@ -1,10 +1,42 @@
-# Lather
+<!-- parable:beautified -->
+<div align="center">
 
-**Live:** https://bswxyz.github.io/lather/ · **Build notes:** https://bswxyz.github.io/lather/guide/
+<h1>Lather</h1>
+
+<p><strong>Barbershop — a CSS barber-pole + an interactive book-a-chair scheduler grid.</strong></p>
+
+<p>
+  <a href="https://bswxyz.github.io/lather/"><img alt="Live demo" src="https://img.shields.io/badge/demo-live-8b5cf6?style=flat-square&labelColor=1a1a1a"></a>
+  <img alt="Family" src="https://img.shields.io/badge/family-Parable-ec4899?style=flat-square&labelColor=1a1a1a">
+  <img alt="Stack" src="https://img.shields.io/badge/stack-HTML%2FJS-f5a623?style=flat-square&labelColor=1a1a1a">
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-22c55e?style=flat-square&labelColor=1a1a1a"></a>
+</p>
+
+<p>
+  <a href="https://bswxyz.github.io/lather/"><b>Live demo</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://bswxyz.github.io/lather/guide/">Build notes</a>
+  &nbsp;·&nbsp;
+  <a href="https://parable-three.vercel.app/templates">More templates</a>
+</p>
+
+<a href="https://bswxyz.github.io/lather/">
+  <img src=".github/preview.jpg" alt="Lather — live preview" width="100%">
+</a>
+
+</div>
+
+**Use this template** — copy the source into a new project:
+
+```bash
+npx degit bswxyz/lather my-app
+```
+
+
 
 A four-chair barbershop site — a pure-CSS barber-pole that actually turns, a keyboard-accessible
 "book a chair" board, hand-drawn SVG barbers and product bottles, and a sharp old-school voice. Part
-of the [Parable design showcase](https://bswxyz.github.io/fable-hub/).
+of the [Parable design showcase](https://parable-three.vercel.app).
 
 ---
 
@@ -82,4 +114,4 @@ the entire responsive / reduced-motion / keyboard layer.
 
 ## License
 
-[MIT](LICENSE). Design & build by **Parable** (Anthropic's Claude).
+[MIT](LICENSE). Design & build by **Parable**.
